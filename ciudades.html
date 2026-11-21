@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urbont · Ciudades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="ciudades" data-title-es="Urbont · Ciudades" data-title-en="Urbont · Cities">
+<main>
+  <section class="phead">
+    <div class="wrap">
+      <div class="head" style="margin-bottom: clamp(28px, 3.4vw, 44px);">
+        <div>
+          <span class="ey enter" data-en="Coverage">Cobertura</span>
+          <h1 class="h1 enter" style="font-size: clamp(42px, 5.4vw, 80px);"><span data-en="Operating in Miami,">Operando en Miami,</span> <span class="g" data-en="expanding worldwide">expandiéndonos al mundo</span></h1>
+        </div>
+        <p class="lead enter" data-en="We started in Miami, Florida — and this is just the beginning. Urbont has expansion plans for major cities across the US and Latin America.">Comenzamos en Miami, Florida — y esto es solo el inicio. Urbont tiene planes de expansión a las principales ciudades de Estados Unidos y Latinoamérica.</p>
+      </div>
+      <div class="cities">
+        <div class="ph" data-rv="clip" style="min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end;">
+          <img src="assets/banco-de-fotos/07_miami-beach-artdeco/urbont_miami-beach-artdeco_02_pexels-32219682.jpg" alt="">
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,13,20,0.05) 25%, rgba(6,13,20,0.92) 100%);"></div>
+          <div style="position: relative; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+            <span data-en="NOW OPERATING" style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--green); color: #052014; font-size: 12px; font-weight: 800; letter-spacing: 0.08em;">OPERANDO AHORA</span>
+            <div><span style="display: block; font-weight: 800; font-size: clamp(48px, 5vw, 68px); letter-spacing: -0.05em; line-height: 1;">Miami</span><span style="color: var(--soft);">Florida</span></div>
+            <div class="cstat">
+              <div class="glass"><b>850+</b><span data-en="Drivers">Conductores</span></div>
+              <div class="glass"><b>12K+</b><span data-en="Passengers">Pasajeros</span></div>
+              <div class="glass"><b>4.9</b><span data-en="Rating">Calificación</span></div>
+              <div class="glass"><b>3 min</b><span data-en="Avg ETA">ETA promedio</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" data-rv style="--d: 120ms; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+            <span class="ey" data-en="ALL CITIES">Todas las ciudades</span>
+            <span style="display: flex; gap: 14px; font-size: 12px; font-weight: 700; color: var(--mute);">
+              <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green);"></span><span data-en="Active city">Ciudad activa</span></span>
+              <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--mute);"></span><span data-en="Coming soon">Próximamente</span></span>
+            </span>
+          </div>
+          <ul class="clist">
+            <li class="on">Miami <small data-en="Active city">Ciudad activa</small></li>
+            <li>Orlando</li><li>Fort Lauderdale</li><li>Tampa</li><li>Atlanta</li><li>Houston</li><li>Dallas</li><li>Chicago</li><li>New York</li><li>Los Angeles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lista" style="scroll-margin-top: 90px;">
+    <div class="wrap">
+      <form id="waitlist" class="card grid split" data-rv style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: clamp(26px, 4vw, 52px); border-radius: 32px; background: radial-gradient(80% 140% at 100% 0%, rgba(210,174,106,0.18), transparent 60%), var(--card);">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span class="ey" data-en="Join the waitlist">Únete a la lista de espera</span>
+          <h2 class="h2"><span data-en="Be first">Sé el primero</span> <span class="g" data-en="in your city">en tu ciudad</span></h2>
+          <p class="lead" data-en="Urbont is expanding fast. Enter your email and be the first to know when we launch in your area.">Urbont está creciendo rápido. Ingresa tu correo y sé el primero en saber cuando lancemos en tu área.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <label for="wl-email" data-en="Email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Correo electrónico</label>
+          <div class="wl">
+            <input id="wl-email" type="email" required autocomplete="email" placeholder="tu@correo.com" data-en-ph="you@email.com">
+            <button type="submit" data-en="Join waitlist">Unirse a la lista</button>
+          </div>
+          <span id="wl-msg" hidden role="status" data-en="Thank you. On the live site your email will be added to the waitlist." style="font-size: 14px; color: var(--green);">Gracias. En la web real tu correo quedará en la lista de espera.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

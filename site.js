@@ -69,7 +69,10 @@
       '<h2 class="h2"><span data-en="Your next ride is just">Tu próximo viaje está</span> <span class="g" data-en="one tap away">a un tap de distancia</span></h2>' +
       '<p class="lead" data-en="Download Urbont today and get a special discount on your first 3 rides. Welcome to the new mobility.">Descarga Urbont hoy y recibe un descuento especial en tus primeros 3 viajes. Bienvenida a la nueva movilidad.</p>' +
       stores() + '<span class="small">Available on iOS &amp; Android</span></div>' +
-      '<div class="ph"><img src="' + A + 'div>';
+      '<div class="dl-phones" aria-hidden="true">' +
+        '<div class="phone back"><img src="' + A + 'div>' +
+        '<div class="phone front"><img src="' + A + 'div>' +
+      '</div></div>';
   });
   $$('[data-stores]').forEach(function (el) { el.outerHTML = stores(el.getAttribute('data-stores')); });
 
@@ -79,7 +82,7 @@
   foot.innerHTML = '<div class="wrap"><div class="foot-g">' +
     '<div style="display:flex;flex-direction:column;gap:14px"><span class="foot-logo">' + LOGO + '</span>' +
     '<p class="small" style="max-width:36ch" data-en="The mobility platform connecting people and cities, creating opportunities and safe experiences on every ride.">La plataforma de movilidad que conecta personas y ciudades, creando oportunidades y experiencias seguras en cada viaje.</p>' +
-    '<span style="display:flex;flex-direction:column;gap:4px;font-size:14px"><a href="mailto:contact@urbont.com">contact@urbont.com</a><a href="tel:+15616632691">+1 561 663 2691</a></span></div>' +
+    '<span style="display:flex;flex-direction:column;gap:4px;font-size:14px"><a href="mailto:contact@urbont.com">contact@urbont.com</a><a href="tel:+18666407712">+1 (866) 640-7712</a><a href="https://wa.me/15616632691" target="_blank" rel="noopener">WhatsApp +1 (561) 663-2691</a></span></div>' +
     '<nav aria-label="Compañía"><span data-en="Company">Compañía</span><a href="#" data-en="About us">Sobre nosotros</a><a href="#" data-en="Careers">Empleo</a><a href="#" data-en="Press">Prensa</a><a href="#" data-en="Investors">Inversores</a></nav>' +
     '<nav aria-label="Servicios"><span data-en="Services">Servicios</span><a href="pasajeros.html" data-en="Ride">Viajar</a><a href="conductores.html" data-en="Drive">Conducir</a><a href="empresas.html" data-en="Urbont for Business">Urbont para Empresas</a><a href="ciudades.html" data-en="Cities">Ciudades</a></nav>' +
     '<nav aria-label="Soporte"><span data-en="Support">Soporte</span><a href="ayuda.html" data-en="Help center">Centro de ayuda</a><a href="seguridad.html" data-en="Safety">Seguridad</a><a href="#" data-en="Terms of service">Términos de servicio</a><a href="#" data-en="Privacy">Privacidad</a></nav>' +
@@ -118,8 +121,8 @@
     var P = A + '';
     var cars = {
       sedan: { word: 'SEDAN', img: P + 'urbont_vehicle_sedan-2026_pexels-26691371.jpg', name: 'Urbont Premium', es: { tag: 'Lujo', desc: 'Vehículos de alta gama con conductores de élite. Experiencia ejecutiva de principio a fin.' }, en: { tag: 'Luxury', desc: 'High-end vehicles with elite drivers. Executive experience from start to finish.' } },
-      suv: { word: 'SUV', img: P + 'urbont_vehicle_suv-2026_pexels-36377051.jpg', name: 'Urbont SUV', es: { tag: 'Grupos', desc: 'Vehículos espaciosos para grupos de hasta 6 personas. Perfecto para familias o salidas con amigos.' }, en: { tag: 'Groups', desc: 'Spacious vehicles for groups of up to 6 people. Perfect for families or outings with friends.' } },
-      van: { word: 'VAN', img: P + 'urbont_vehicle_van-2026_pexels-17455633.jpg', name: 'Urbont Pool', es: { tag: 'Compartido', desc: 'Comparte el viaje con personas en tu misma ruta. Ahorra dinero y reduce tu huella de carbono.' }, en: { tag: 'Shared', desc: 'Share your ride with people on the same route. Save money and reduce your carbon footprint.' } }
+      suv: { word: 'SUV', img: P + 'urbont_vehicle_suv-2026b_pexels-33525861.jpg', name: 'Urbont SUV', es: { tag: 'Grupos', desc: 'Vehículos espaciosos para grupos de hasta 6 personas. Perfecto para familias o salidas con amigos.' }, en: { tag: 'Groups', desc: 'Spacious vehicles for groups of up to 6 people. Perfect for families or outings with friends.' } },
+      van: { word: 'VAN', img: P + 'urbont_vehicle_van15_pexels-36377071.jpg', name: 'Urbont Pool', es: { tag: 'Compartido', desc: 'Vans de hasta 15 pasajeros. Comparte el viaje con personas en tu misma ruta, ahorra dinero y reduce tu huella de carbono.' }, en: { tag: 'Shared', desc: 'Vans for up to 15 passengers. Share your ride with people on the same route, save money and reduce your carbon footprint.' } }
     };
     Object.keys(cars).forEach(function (k) { var i = new Image(); i.src = cars[k].img; });
     var cur = 'sedan';
@@ -141,15 +144,14 @@
   }
 
   /* ---------- Calculadora (supuestos de urbont.com) ---------- */
-  var cH = $('#c-h'), cD = $('#c-d');
-  if (cH && cD) {
+  var cD = $('#c-d');
+  if (cD) {
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var calc = function () {
-      var h = +cH.value, d = +cD.value, en = state.lang === 'en';
-      /* 10 h × 6 días con estos supuestos ≈ $4,000 por semana */
-      var gross = h * d * 2.5 * 32;
+      var d = +cD.value, en = state.lang === 'en';
+      /* 25 viajes × $32 por día; 6 días ≈ $4,000 por semana */
+      var gross = d * 25 * 32;
       var week = Math.round(gross * 0.85), month = Math.round(week * 52 / 12), comp = Math.round(gross * 0.75), diff = week - comp;
-      $('#c-ho').textContent = h + 'h';
       $('#c-do').textContent = d + (en ? (d === 1 ? ' day' : ' days') : (d === 1 ? ' día' : ' días'));
       $('#c-week').textContent = money(week);
       $('#c-month').textContent = money(month);
@@ -158,7 +160,7 @@
       $('#c-note').textContent = en ? 'With Urbont you earn ' + money(diff) + ' more per week — ' + money(diff * 52) + ' more per year'
         : 'Con Urbont ganas ' + money(diff) + ' más por semana — ' + money(diff * 52) + ' más al año';
     };
-    cH.addEventListener('input', calc); cD.addEventListener('input', calc);
+    cD.addEventListener('input', calc);
     hooks.push(calc);
   }
 

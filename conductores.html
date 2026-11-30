@@ -17,7 +17,7 @@
         <span class="ey enter" data-en="For Drivers">Para Conductores</span>
         <h1 class="h1 enter" style="font-size: clamp(42px, 5.4vw, 80px);"><span data-en="Earn money">Gana dinero</span> <span class="g" data-en="on your schedule">a tu ritmo</span></h1>
         <p class="lead enter" data-en="You decide when and where to drive. Be your own boss, set your own hours and earn income with the most competitive commission on the market.">Tú decides cuándo y dónde manejar. Sé tu propio jefe, establece tus horarios y genera ingresos con la comisión más competitiva del mercado.</p>
-        <ul class="chk enter" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px;">
+        <ul class="chk pills enter">
           <li data-en="Fair and transparent commissions">Comisiones justas y transparentes</li>
           <li data-en="Guaranteed weekly payouts">Pagos semanales garantizados</li>
           <li data-en="24/7 technical support">Soporte técnico 24/7</li>
@@ -57,11 +57,6 @@
       <div class="card calc" data-rv>
         <div>
           <div class="range">
-            <div class="top"><label for="c-h" data-en="Hours per day">Horas por día</label><output id="c-ho">10h</output></div>
-            <input id="c-h" type="range" min="2" max="12" step="1" value="10">
-            <div class="lim"><span>2h</span><span>12h</span></div>
-          </div>
-          <div class="range">
             <div class="top"><label for="c-d" data-en="Days per week">Días por semana</label><output id="c-do">6 días</output></div>
             <input id="c-d" type="range" min="1" max="7" step="1" value="6">
             <div class="lim"><span>1</span><span>7</span></div>
@@ -69,7 +64,7 @@
           <span class="ey" data-en="Calculation assumptions">Supuestos del cálculo</span>
           <div class="assum">
             <div><span data-en="Avg fare per trip">Tarifa promedio por viaje</span><b>$32</b></div>
-            <div><span data-en="Trips per hour">Viajes por hora</span><b>2.5</b></div>
+            <div><span data-en="Trips per day">Viajes por día</span><b>25</b></div>
             <div><span data-en="Urbont commission">Comisión Urbont</span><b class="g">15%</b></div>
             <div><span data-en="Competitor commission">Comisión competencia</span><b>25%</b></div>
           </div>

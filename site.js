@@ -29,18 +29,30 @@
     ['seguridad', 'seguridad.html', 'Seguridad', 'Safety'],
     ['ciudades', 'ciudades.html', 'Ciudades', 'Cities']
   ];
+  /* Logo marino en tema claro, blanco en tema oscuro */
+  var LOGO = '<img class="logo-l" src="' + A + 'URBONT_logo-completo_marino.png" alt="Urbont">' +
+    '<img class="logo-d" src="' + A + 'URBONT_logo-completo_blanco.png" alt="Urbont">';
   function linkHtml(l) { return '<a href="' + l[1] + '" data-en="' + l[3] + '"' + (page === l[0] ? ' class="cur" aria-current="page"' : '') + '>' + l[2] + '</a>'; }
   var nav = document.createElement('header');
   nav.className = 'nav';
   nav.innerHTML = '<div class="nav-in"><div class="nav-bar">' +
-    '<a class="nav-logo" href="index.html" aria-label="Urbont"><img src="' + A + 'URBONT_logo-completo_blanco.png" alt="Urbont"></a>' +
+    '<a class="nav-logo" href="index.html" aria-label="Urbont">' + LOGO + '</a>' +
     '<nav class="nav-links" aria-label="Principal">' + links.map(linkHtml).join('') + '</nav>' +
-    '<div class="nav-r"><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>' +
+    '<div class="nav-r"><button class="theme" type="button" aria-label="Modo claro / oscuro" title="Modo claro / oscuro">' +
+    '<svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' +
+    '<svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' +
+    '<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>' +
     '<a class="btn btn-gold btn-sm btn-reg" href="registro.html" data-en="Sign up">Regístrate</a>' +
     '<button class="burger" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>' +
     '</div><div class="sheet" hidden>' + links.map(linkHtml).join('') + '<a href="ayuda.html" data-en="Help center"' + (page === 'ayuda' ? ' class="cur"' : '') + '>Centro de ayuda</a><a class="btn btn-gold" href="registro.html" data-en="Sign up">Regístrate</a></div></div>';
   document.body.insertBefore(nav, document.body.firstChild);
   var burger = $('.burger', nav), sheet = $('.sheet', nav);
+  /* Tema claro (principal) / oscuro */
+  $('.theme', nav).addEventListener('click', function () {
+    var dark = doc.getAttribute('data-theme') !== 'dark';
+    if (dark) doc.setAttribute('data-theme', 'dark'); else doc.removeAttribute('data-theme');
+    try { localStorage.setItem('urbont-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
   burger.addEventListener('click', function () {
     var open = sheet.hidden;
     sheet.hidden = !open; nav.classList.toggle('open', open);
@@ -57,7 +69,7 @@
       '<h2 class="h2"><span data-en="Your next ride is just">Tu próximo viaje está</span> <span class="g" data-en="one tap away">a un tap de distancia</span></h2>' +
       '<p class="lead" data-en="Download Urbont today and get a special discount on your first 3 rides. Welcome to the new mobility.">Descarga Urbont hoy y recibe un descuento especial en tus primeros 3 viajes. Bienvenida a la nueva movilidad.</p>' +
       stores() + '<span class="small">Available on iOS &amp; Android</span></div>' +
-      '<div class="ph"><img src="' + A + 'urbont_aeropuerto-equipaje_01_pexels-4173217.jpg" alt=""></div></div>';
+      '<div class="ph"><img src="' + A + 'div>';
   });
   $$('[data-stores]').forEach(function (el) { el.outerHTML = stores(el.getAttribute('data-stores')); });
 
@@ -65,7 +77,7 @@
   var foot = document.createElement('footer');
   foot.className = 'foot';
   foot.innerHTML = '<div class="wrap"><div class="foot-g">' +
-    '<div style="display:flex;flex-direction:column;gap:14px"><img src="' + A + 'URBONT_logo-completo_blanco.png" alt="Urbont" style="height:18px;width:auto;align-self:flex-start">' +
+    '<div style="display:flex;flex-direction:column;gap:14px"><span class="foot-logo">' + LOGO + '</span>' +
     '<p class="small" style="max-width:36ch" data-en="The mobility platform connecting people and cities, creating opportunities and safe experiences on every ride.">La plataforma de movilidad que conecta personas y ciudades, creando oportunidades y experiencias seguras en cada viaje.</p>' +
     '<span style="display:flex;flex-direction:column;gap:4px;font-size:14px"><a href="mailto:contact@urbont.com">contact@urbont.com</a><a href="tel:+15616632691">+1 561 663 2691</a></span></div>' +
     '<nav aria-label="Compañía"><span data-en="Company">Compañía</span><a href="#" data-en="About us">Sobre nosotros</a><a href="#" data-en="Careers">Empleo</a><a href="#" data-en="Press">Prensa</a><a href="#" data-en="Investors">Inversores</a></nav>' +
@@ -105,9 +117,9 @@
   if (fleet) {
     var P = A + '';
     var cars = {
-      sedan: { word: 'SEDAN', img: P + 'urbont_vehicle_sedan_pexels-10638649.jpg', name: 'Urbont Premium', es: { tag: 'Lujo', desc: 'Vehículos de alta gama con conductores de élite. Experiencia ejecutiva de principio a fin.' }, en: { tag: 'Luxury', desc: 'High-end vehicles with elite drivers. Executive experience from start to finish.' } },
-      suv: { word: 'SUV', img: P + 'urbont_vehicle_suv_pexels-10918020.jpg', name: 'Urbont SUV', es: { tag: 'Grupos', desc: 'Vehículos espaciosos para grupos de hasta 6 personas. Perfecto para familias o salidas con amigos.' }, en: { tag: 'Groups', desc: 'Spacious vehicles for groups of up to 6 people. Perfect for families or outings with friends.' } },
-      van: { word: 'VAN', img: P + 'urbont_vehicle_van_pexels-17455625.jpg', name: 'Urbont Pool', es: { tag: 'Compartido', desc: 'Comparte el viaje con personas en tu misma ruta. Ahorra dinero y reduce tu huella de carbono.' }, en: { tag: 'Shared', desc: 'Share your ride with people on the same route. Save money and reduce your carbon footprint.' } }
+      sedan: { word: 'SEDAN', img: P + 'urbont_vehicle_sedan-2026_pexels-26691371.jpg', name: 'Urbont Premium', es: { tag: 'Lujo', desc: 'Vehículos de alta gama con conductores de élite. Experiencia ejecutiva de principio a fin.' }, en: { tag: 'Luxury', desc: 'High-end vehicles with elite drivers. Executive experience from start to finish.' } },
+      suv: { word: 'SUV', img: P + 'urbont_vehicle_suv-2026_pexels-36377051.jpg', name: 'Urbont SUV', es: { tag: 'Grupos', desc: 'Vehículos espaciosos para grupos de hasta 6 personas. Perfecto para familias o salidas con amigos.' }, en: { tag: 'Groups', desc: 'Spacious vehicles for groups of up to 6 people. Perfect for families or outings with friends.' } },
+      van: { word: 'VAN', img: P + 'urbont_vehicle_van-2026_pexels-17455633.jpg', name: 'Urbont Pool', es: { tag: 'Compartido', desc: 'Comparte el viaje con personas en tu misma ruta. Ahorra dinero y reduce tu huella de carbono.' }, en: { tag: 'Shared', desc: 'Share your ride with people on the same route. Save money and reduce your carbon footprint.' } }
     };
     Object.keys(cars).forEach(function (k) { var i = new Image(); i.src = cars[k].img; });
     var cur = 'sedan';
@@ -134,16 +146,17 @@
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var calc = function () {
       var h = +cH.value, d = +cD.value, en = state.lang === 'en';
-      var gross = h * d * 2.2 * 18;
-      var week = Math.round(gross * 0.85), month = week * 4, comp = Math.round(gross * 0.75) * 4, diff = month - comp;
+      /* 10 h × 6 días con estos supuestos ≈ $4,000 por semana */
+      var gross = h * d * 2.5 * 32;
+      var week = Math.round(gross * 0.85), month = Math.round(week * 52 / 12), comp = Math.round(gross * 0.75), diff = week - comp;
       $('#c-ho').textContent = h + 'h';
       $('#c-do').textContent = d + (en ? (d === 1 ? ' day' : ' days') : (d === 1 ? ' día' : ' días'));
-      $('#c-month').textContent = money(month);
       $('#c-week').textContent = money(week);
+      $('#c-month').textContent = money(month);
       $('#c-comp').textContent = money(comp);
       $('#c-diff').textContent = '+' + money(diff);
-      $('#c-note').textContent = en ? 'With Urbont you earn ' + money(diff) + ' more/month — ' + money(diff * 12) + ' more/year'
-        : 'Con Urbont ganas ' + money(diff) + ' más al mes — ' + money(diff * 12) + ' más al año';
+      $('#c-note').textContent = en ? 'With Urbont you earn ' + money(diff) + ' more per week — ' + money(diff * 52) + ' more per year'
+        : 'Con Urbont ganas ' + money(diff) + ' más por semana — ' + money(diff * 52) + ' más al año';
     };
     cH.addEventListener('input', calc); cD.addEventListener('input', calc);
     hooks.push(calc);

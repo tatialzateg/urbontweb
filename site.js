@@ -69,10 +69,7 @@
       '<h2 class="h2"><span data-en="Your next ride is just">Tu próximo viaje está</span> <span class="g" data-en="one tap away">a un tap de distancia</span></h2>' +
       '<p class="lead" data-en="Download Urbont today and get a special discount on your first 3 rides. Welcome to the new mobility.">Descarga Urbont hoy y recibe un descuento especial en tus primeros 3 viajes. Bienvenida a la nueva movilidad.</p>' +
       stores() + '<span class="small">Available on iOS &amp; Android</span></div>' +
-      '<div class="dl-phones" aria-hidden="true">' +
-        '<div class="phone back"><img src="' + A + 'div>' +
-        '<div class="phone front"><img src="' + A + 'div>' +
-      '</div></div>';
+      '<div class="ph"><img src="' + A + 'div>';
   });
   $$('[data-stores]').forEach(function (el) { el.outerHTML = stores(el.getAttribute('data-stores')); });
 

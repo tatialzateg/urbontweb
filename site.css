@@ -180,8 +180,10 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,249,251,0.94) 0%,rgba(247,249,251,0.78) 34%,rgba(247,249,251,0.18) 62%,rgba(247,249,251,0) 80%),linear-gradient(180deg,rgba(247,249,251,0.55) 0%,rgba(247,249,251,0) 18%,rgba(247,249,251,0) 78%,var(--bg) 100%)}
 [data-theme="dark"] .hero::after{background:linear-gradient(180deg,rgba(6,13,20,0.6) 0%,rgba(6,13,20,0.15) 32%,rgba(6,13,20,0.78) 72%,var(--bg) 100%),radial-gradient(60% 60% at 15% 85%,rgba(6,13,20,0.6),transparent)}
 [data-theme="dark"] .hero > img{filter:brightness(.72)}
-.hero-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:end;padding-top:140px;padding-bottom:clamp(36px,5vw,64px)}
+.hero-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:end;padding-top:140px;padding-bottom:clamp(36px,5vw,64px)}
 .hero-l{display:flex;flex-direction:column;gap:24px}
+/* Título del inicio más contenido para que respire el video de fondo */
+.hero .h1{font-size:clamp(40px,5vw,76px)}
 .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--glass-bg);color:var(--glass-fg);border:1px solid var(--line2);backdrop-filter:blur(12px);font-size:13px;font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(91,214,154,0.2);position:relative}
 .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:ping 2.2s var(--ease) infinite}
@@ -190,7 +192,11 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .stats div{display:flex;flex-direction:column;gap:2px}
 .stats b{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.04em;line-height:1}
 .stats span{font-size:13px;font-weight:600;color:var(--soft)}
-.hero-r{display:flex;flex-direction:column;gap:10px}
+/* Tarjetas del inicio en una fila horizontal bajo el texto: el lado derecho queda libre para el video */
+.hero-r{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:10px}
+.hero-r > *{flex:0 0 auto}
+.hero-r .mini{padding:12px 18px 12px 12px}
+.hero-r .stats{flex-wrap:nowrap}
 .mini{display:flex;align-items:center;gap:14px;padding:16px}
 
 /* Encabezado de subpágina */
@@ -366,7 +372,8 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 @media (max-width:640px){
   .nav-bar{height:58px;padding-left:18px}
   .nav .btn-reg{display:none}
-  .hero-r{flex-direction:column}
+  .hero-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-r > :last-child{grid-column:1 / -1}
   .hero .btn{flex:1 1 100%}
   .hero .store{flex:1 1 0;justify-content:center;padding:0 10px}
   .g2,.g3,.g4,.roles,.fields,.clist{grid-template-columns:minmax(0,1fr)}

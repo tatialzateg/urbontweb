@@ -13,8 +13,19 @@
   var APPLE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8C6.8 7.3 5.3 8.2 4.5 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.7-1-2.7-4zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>';
   var PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/><path d="M5 3l9 9-9 9"/></svg>';
 
-  function stores(cls) {
-    return '<div class="stores">' +
+  /* Icono de la app (SUV dentro de la U) */
+  var ICON = A + 'urbont_icono-app_192.png';
+  function appIco(size) { return '<img class="app-ico" src="' + ICON + '" alt="" width="' + size + '" height="' + size + '">'; }
+  (function () {
+    var h = document.head;
+    if (!h.querySelector('link[rel="icon"]')) {
+      var l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = A + 'urbont_favicon-32.png'; h.appendChild(l);
+      var t = document.createElement('link'); t.rel = 'apple-touch-icon'; t.href = A + 'urbont_apple-touch-icon.png'; h.appendChild(t);
+    }
+  })();
+
+  function stores(cls, icon) {
+    return '<div class="stores">' + (icon ? '<span class="app-tile" aria-hidden="true">' + appIco(54) + '</span>' : '') +
       '<a class="store ' + (cls || '') + '" href="#" aria-label="App Store">' + APPLE + '<span class="t"><span class="s1" data-en="Get it on the">Consíguelo en el</span><span class="s2">App Store</span></span></a>' +
       '<a class="store ' + (cls || '') + '" href="#" aria-label="Google Play">' + PLAY + '<span class="t"><span class="s1" data-en="AVAILABLE ON">DISPONIBLE EN</span><span class="s2">Google Play</span></span></a></div>';
   }
@@ -44,7 +55,9 @@
     '<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>' +
     '<a class="btn btn-gold btn-sm btn-reg" href="registro.html" data-en="Sign up">Regístrate</a>' +
     '<button class="burger" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>' +
-    '</div><div class="sheet" hidden>' + links.map(linkHtml).join('') + '<a href="ayuda.html" data-en="Help center"' + (page === 'ayuda' ? ' class="cur"' : '') + '>Centro de ayuda</a><a class="btn btn-gold" href="registro.html" data-en="Sign up">Regístrate</a></div></div>';
+    '</div><div class="sheet" hidden>' + links.map(linkHtml).join('') + '<a href="ayuda.html" data-en="Help center"' + (page === 'ayuda' ? ' class="cur"' : '') + '>Centro de ayuda</a>' +
+    '<a class="sheet-app" href="index.html#descarga">' + appIco(44) + '<span><b data-en="Download the app">Descarga la app</b><small data-en="iOS and Android · Free">iOS y Android · Gratis</small></span></a>' +
+    '<a class="btn btn-gold" href="registro.html" data-en="Sign up">Regístrate</a></div></div>';
   document.body.insertBefore(nav, document.body.firstChild);
   var burger = $('.burger', nav), sheet = $('.sheet', nav);
   /* Tema claro (principal) / oscuro */
@@ -68,10 +81,12 @@
       '<div class="dl-tx"><span class="ey" data-en="Free download">Descarga gratis</span>' +
       '<h2 class="h2"><span data-en="Your next ride is just">Tu próximo viaje está</span> <span class="g" data-en="one tap away">a un tap de distancia</span></h2>' +
       '<p class="lead" data-en="Download Urbont today and get a special discount on your first 3 rides. Welcome to the new mobility.">Descarga Urbont hoy y recibe un descuento especial en tus primeros 3 viajes. Bienvenida a la nueva movilidad.</p>' +
+      '<div class="app-row">' + appIco(64) + '<span><b>Urbont</b><small data-en="Rides and mobility">Viajes y movilidad</small><span class="app-stars" aria-label="4.9">★★★★★ <em>4.9</em></span></span></div>' +
       stores() + '<span class="small">Available on iOS &amp; Android</span></div>' +
-      '<div class="ph"><img src="' + A + 'urbont_llegada-chofer-puerta_01_pexels-7594130.jpg" alt="" style="object-position:40% 50%"></div></div>';
+      '<div class="ph"><img src="' + A + 'urbont_llegada-chofer-puerta_01_pexels-7594130.jpg" alt="" style="object-position:40% 50%">' +
+      '<span class="dl-badge glass">' + appIco(46) + '<span><b data-en="The Urbont app">La app Urbont</b><small data-en="Your chauffeur, one tap away">Tu chofer a un tap</small></span></span></div></div>';
   });
-  $$('[data-stores]').forEach(function (el) { el.outerHTML = stores(el.getAttribute('data-stores')); });
+  $$('[data-stores]').forEach(function (el) { el.outerHTML = stores(el.getAttribute('data-stores'), true); });
 
   /* ---------- Pie ---------- */
   var foot = document.createElement('footer');
@@ -79,7 +94,8 @@
   foot.innerHTML = '<div class="wrap"><div class="foot-g">' +
     '<div style="display:flex;flex-direction:column;gap:14px"><span class="foot-logo">' + LOGO + '</span>' +
     '<p class="small" style="max-width:36ch" data-en="The mobility platform connecting people and cities, creating opportunities and safe experiences on every ride.">La plataforma de movilidad que conecta personas y ciudades, creando oportunidades y experiencias seguras en cada viaje.</p>' +
-    '<span style="display:flex;flex-direction:column;gap:4px;font-size:14px"><a href="mailto:contact@urbont.com">contact@urbont.com</a><a href="tel:+18666407712">+1 (866) 640-7712</a><a href="https://wa.me/15616632691" target="_blank" rel="noopener">WhatsApp +1 (561) 663-2691</a></span></div>' +
+    '<span style="display:flex;flex-direction:column;gap:4px;font-size:14px"><a href="mailto:contact@urbont.com">contact@urbont.com</a><a href="tel:+18666407712">+1 (866) 640-7712</a><a href="https://wa.me/15616632691" target="_blank" rel="noopener">WhatsApp +1 (561) 663-2691</a></span>' +
+    '<a class="foot-app" href="index.html#descarga">' + appIco(48) + '<span><b data-en="Download the Urbont app">Descarga la app Urbont</b><small>App Store · Google Play</small></span></a></div>' +
     '<nav aria-label="Compañía"><span data-en="Company">Compañía</span><a href="#" data-en="About us">Sobre nosotros</a><a href="#" data-en="Careers">Empleo</a><a href="#" data-en="Press">Prensa</a><a href="#" data-en="Investors">Inversores</a></nav>' +
     '<nav aria-label="Servicios"><span data-en="Services">Servicios</span><a href="pasajeros.html" data-en="Ride">Viajar</a><a href="conductores.html" data-en="Drive">Conducir</a><a href="empresas.html" data-en="Urbont for Business">Urbont para Empresas</a><a href="ciudades.html" data-en="Cities">Ciudades</a></nav>' +
     '<nav aria-label="Soporte"><span data-en="Support">Soporte</span><a href="ayuda.html" data-en="Help center">Centro de ayuda</a><a href="seguridad.html" data-en="Safety">Seguridad</a><a href="#" data-en="Terms of service">Términos de servicio</a><a href="#" data-en="Privacy">Privacidad</a></nav>' +

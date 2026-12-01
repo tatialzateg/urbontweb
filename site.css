@@ -4,7 +4,7 @@
   --bg:#F7F9FB;--bg2:#EEF3F7;--card:#FFFFFF;--card2:#F2F6F9;
   --line:rgba(10,36,56,0.09);--line2:rgba(10,36,56,0.17);
   --text:#0A2438;--mute:#56697B;--soft:#33495C;
-  --gold:#D2AE6A;--gold2:#E2C283;--gold-ink:#9A7432;--green:#12915A;--red:#E5484D;--navy:#0A2438;
+  --gold:#D2AE6A;--gold2:#E2C283;--gold-ink:#8A6528;--green:#12915A;--red:#E5484D;--navy:#0A2438;
   --tint:rgba(10,36,56,0.04);--tint2:rgba(10,36,56,0.08);
   --nav-bg:rgba(255,255,255,0.8);--sheet-bg:rgba(255,255,255,0.97);
   --glass-bg:rgba(255,255,255,0.82);--glass-fg:#0A2438;--glass-soft:#3E5468;
@@ -86,6 +86,36 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .store .t{display:flex;flex-direction:column;line-height:1.05}
 .store .s1{font-size:10.5px;font-weight:600;letter-spacing:0.02em}
 .store .s2{font-size:16px;font-weight:800;letter-spacing:-0.01em}
+/* Icono de la app Urbont (SUV dentro de la U) */
+.app-ico{display:block;flex:none;border-radius:23%;box-shadow:0 10px 24px -12px rgba(10,36,56,.55),0 0 0 1px rgba(10,36,56,.08)}
+.app-tile{display:inline-flex;align-items:center}
+.app-tile .app-ico{width:54px;height:54px}
+@media (max-width:600px){.stores:has(.app-tile){flex-wrap:nowrap}.stores:has(.app-tile) .store{flex:1 1 0;min-width:0;justify-content:center;padding:0 10px}}
+@media (max-width:379px){.app-tile{display:none}.stores:has(.app-tile){flex-wrap:wrap}}
+.app-row{display:flex;align-items:center;gap:14px}
+.app-row .app-ico{width:64px;height:64px}
+.app-row > span{display:flex;flex-direction:column;line-height:1.25}
+.app-row b{font-size:18px;letter-spacing:-.02em}
+.app-row small{font-size:13px;color:var(--mute);font-weight:600}
+.app-stars{font-size:12px;color:var(--gold-ink);letter-spacing:.06em}
+.app-stars em{font-style:normal;color:var(--soft);font-weight:800;letter-spacing:0}
+.dl .ph{position:relative}
+.dl-badge{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;line-height:1.25;max-width:calc(100% - 32px)}
+.dl-badge .app-ico{width:46px;height:46px}
+.dl-badge > span{display:flex;flex-direction:column}
+.dl-badge b{font-size:15px}
+.dl-badge small{font-size:12.5px;color:var(--glass-soft);font-weight:600}
+.sheet a.sheet-app{display:flex;align-items:center;gap:12px;margin:6px 0;padding:10px 12px;background:var(--tint);border:1px solid var(--line)}
+.sheet-app .app-ico{width:44px;height:44px}
+.sheet-app > span{display:flex;flex-direction:column;line-height:1.25}
+.sheet-app b{font-size:16px}
+.sheet-app small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.foot-app{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;padding:8px 16px 8px 8px;border-radius:18px;border:1px solid var(--line2);background:var(--tint);transition:border-color .25s,transform .35s var(--ease)}
+.foot-app:hover{border-color:var(--gold);transform:translateY(-2px)}
+.foot-app .app-ico{width:48px;height:48px}
+.foot-app > span{display:flex;flex-direction:column;line-height:1.25}
+.foot-app b{font-size:14px}
+.foot-app small{font-size:12px;color:var(--mute);font-weight:600}
 .store.glass{background:var(--glass-bg);color:var(--glass-fg);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 
 /* Navegación */
@@ -240,6 +270,12 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .clist li small{font-size:11px;font-weight:800;color:var(--mute)}
 .clist li.on{background:rgba(91,214,154,0.1);border-color:rgba(91,214,154,0.4)}
 .clist li.on small{color:var(--green)}
+:root:not([data-theme="dark"]) .clist li.on small{color:#0B6E42}
+@media (max-width:960px){
+  .cities .clist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cities .clist li{padding:12px 13px;font-size:14px}
+  .cities .clist li.on{grid-column:1 / -1}
+}
 
 /* Mapa */
 .map{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#0D2236}
@@ -278,6 +314,11 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .foot-g{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
 .foot nav{display:flex;flex-direction:column;gap:11px;font-size:14px}
 .foot nav > span{font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute)}
+@media (min-width:961px){.faq-side{position:sticky;top:110px;align-self:start}}
+.contact-list{display:flex;flex-direction:column;gap:2px;font-size:14.5px;font-weight:600}
+.contact-list a{display:inline-flex;align-items:center;gap:10px;min-height:36px;color:var(--soft);overflow-wrap:anywhere}
+.contact-list a:hover{color:var(--gold-ink)}
+.contact-list svg{flex:none;color:var(--gold-ink)}
 .foot nav a{color:var(--soft)}.foot nav a:hover{color:var(--gold)}
 @media (hover:none) and (pointer:coarse){.foot nav{gap:0}.foot nav a{padding-block:10px}.foot nav > span{margin-bottom:4px}}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
@@ -347,7 +388,9 @@ a:hover .link svg,.link:hover svg{transform:translateX(4px)}
 .h1,.h2,.h3{overflow-wrap:break-word}
 /* Ciudades: mapa de cobertura con Miami como ciudad principal */
 .cmap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,48px);align-items:center;margin-bottom:clamp(28px,3.4vw,44px)}
-.cmap-tx{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
+.cmap-tx{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1;container-type:inline-size}
+/* El título se ajusta al ancho de su columna: "expandiéndonos" nunca se parte */
+.cmap-h1{font-size:min(72px,13cqi);overflow-wrap:normal;hyphens:manual}
 .cmap-map{position:relative;margin-bottom:34px}
 .cmap-map svg{display:block;width:100%;height:auto;overflow:visible}
 .cm-dot{fill:rgba(10,36,56,0.16)}

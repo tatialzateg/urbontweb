@@ -281,6 +281,36 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
   });
 
+  /* ---------- Edición del video en vivo (data-segs="inicio-fin@velocidad, ...") ----------
+     Reproduce solo los tramos indicados: salta lo que queda fuera y aplica cámara lenta. */
+  $$('video[data-segs]').forEach(function (v) {
+    var segs = v.getAttribute('data-segs').split(',').map(function (s) {
+      var m = s.trim().match(/^([\d.]+)-([\d.]+|end)(?:@([\d.]+))?$/);
+      return m ? { a: +m[1], b: m[2] === 'end' ? Infinity : +m[2], r: m[3] ? +m[3] : 1 } : null;
+    }).filter(Boolean);
+    if (!segs.length) return;
+    var seeking = false;
+    function check(t) {
+      if (seeking) return;
+      for (var i = 0; i < segs.length; i++) {
+        var s = segs[i];
+        if (t >= s.a - 0.02 && t < s.b) { if (v.playbackRate !== s.r) v.playbackRate = s.r; return; }
+        if (t < s.a) { jump(s); return; }
+      }
+      jump(segs[0]);
+    }
+    function jump(s) {
+      seeking = true; v.playbackRate = s.r;
+      try { v.currentTime = s.a; } catch (e) { seeking = false; }
+    }
+    v.addEventListener('seeked', function () { seeking = false; });
+    if ('requestVideoFrameCallback' in v) {
+      var tick = function (now, meta) { check(meta.mediaTime); v.requestVideoFrameCallback(tick); };
+      v.requestVideoFrameCallback(tick);
+    }
+    v.addEventListener('timeupdate', function () { check(v.currentTime); });
+  });
+
   /* ---------- Movimiento ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('[data-stagger]').forEach(function (g) {

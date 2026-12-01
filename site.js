@@ -93,6 +93,8 @@
   nodes.forEach(function (n) { n._es = n.textContent; });
   var phs = $$('[data-en-ph]');
   phs.forEach(function (n) { n._es = n.getAttribute('placeholder'); });
+  var arias = $$('[data-en-aria]');
+  arias.forEach(function (n) { n._esA = n.getAttribute('aria-label'); });
   var hooks = [];
   function renderLang() {
     var en = state.lang === 'en';
@@ -101,6 +103,7 @@
     if (t) document.title = t;
     nodes.forEach(function (n) { n.textContent = en ? n.getAttribute('data-en') : n._es; });
     phs.forEach(function (n) { n.setAttribute('placeholder', en ? n.getAttribute('data-en-ph') : n._es); });
+    arias.forEach(function (n) { n.setAttribute('aria-label', en ? n.getAttribute('data-en-aria') : n._esA); });
     $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === state.lang ? 'true' : 'false'); });
     hooks.forEach(function (f) { f(); });
   }
@@ -250,6 +253,17 @@
 
   try { var saved = localStorage.getItem('urbont-lang'); if (saved === 'en' || saved === 'es') state.lang = saved; } catch (e) {}
   renderLang();
+
+  /* ---------- Videos de fondo: asegurar reproducción en celulares (iOS/Android) ---------- */
+  $$('video[autoplay]').forEach(function (v) {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    go();
+    v.addEventListener('loadeddata', go, { once: true });
+    ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+  });
 
   /* ---------- Movimiento ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
